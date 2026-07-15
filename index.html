@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalyst Concepts Payslip</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap");
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #474747;
+        font-family: "Inter", Arial, Helvetica, sans-serif;
+      }
+
+      main,
+      header,
+      section,
+      article {
+        display: block;
+      }
+
+      .payslip {
+        width: 595px;
+        min-height: 842px;
+        margin: 0 auto;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+      }
+
+      .masthead {
+        position: relative;
+        height: 67px;
+        overflow: hidden;
+        padding: 0 31px;
+        color: #fff;
+        background-color: #11453b;
+        background-image:
+          -webkit-linear-gradient(153deg, transparent 0, transparent 21%, rgba(255, 255, 255, 0.11) 21.2%, rgba(255, 255, 255, 0.11) 53%, transparent 53.3%, transparent 100%),
+          -webkit-linear-gradient(207deg, transparent 0, transparent 67%, rgba(255, 255, 255, 0.10) 67.2%, rgba(255, 255, 255, 0.10) 100%),
+          -webkit-linear-gradient(116deg, #286d5b 0%, #778e70 53%, #11453b 100%);
+        background-image:
+          linear-gradient(153deg, transparent 0, transparent 21%, rgba(255, 255, 255, 0.11) 21.2%, rgba(255, 255, 255, 0.11) 53%, transparent 53.3%, transparent 100%),
+          linear-gradient(207deg, transparent 0, transparent 67%, rgba(255, 255, 255, 0.10) 67.2%, rgba(255, 255, 255, 0.10) 100%),
+          linear-gradient(116deg, #286d5b 0%, #778e70 53%, #11453b 100%);
+      }
+
+      .brand,
+      .document-title {
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand {
+        display: block;
+        float: left;
+        width: 260px;
+        margin-top: 13px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .brand-logo {
+        display: block;
+        float: left;
+        width: 40px;
+        height: 40px;
+        margin-right: 9px;
+        border: 0;
+      }
+
+      .brand-copy {
+        display: block;
+        padding-top: 3px;
+      }
+
+      .brand-copy strong {
+        display: block;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 17px;
+      }
+
+      .brand-copy span {
+        display: block;
+        margin-top: 5px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 4px;
+        line-height: 11px;
+      }
+
+      .document-title {
+        float: right;
+        width: 220px;
+        padding-top: 13px;
+        text-align: right;
+      }
+
+      .document-title h1 {
+        margin: 0 0 8px;
+        color: #fff;
+        font-size: 23px;
+        font-weight: 800;
+        line-height: 23px;
+      }
+
+      .document-title p {
+        margin: 0;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 12px;
+      }
+
+      .payslip.no-logo .brand {
+        display: none;
+      }
+
+      .payslip.no-logo .document-title {
+        float: left;
+        width: 220px;
+        text-align: left;
+      }
+
+      .employee-grid {
+        display: table;
+        width: 533px;
+        margin: 18px 31px 13px;
+        table-layout: fixed;
+      }
+
+      .employee-grid div {
+        display: table-cell;
+        width: 33%;
+        vertical-align: top;
+      }
+
+      .employee-grid .tax-field {
+        padding-left: 12px;
+      }
+
+      .label,
+      .value {
+        margin: 0;
+      }
+
+      .label {
+        color: #888;
+        font-size: 11px;
+        line-height: 14px;
+      }
+
+      .value {
+        margin-top: 6px;
+        color: #474747;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 12px;
+      }
+
+      .pay-breakdown {
+        width: 533px;
+        margin: 0 31px;
+        overflow: hidden;
+      }
+
+      .earnings {
+        float: left;
+        width: 258px;
+      }
+
+      .side-panels {
+        float: right;
+        width: 258px;
+      }
+
+      .side-panels .panel {
+        margin-bottom: 13px;
+      }
+
+      .panel,
+      .totals,
+      .year-summary {
+        border: 1px solid #e7e8e8;
+        border-radius: 15px;
+      }
+
+      .panel {
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .panel h2,
+      .year-summary h2 {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 11px;
+      }
+
+      .panel h2 {
+        padding: 8px 12px 7px;
+        color: #474747;
+        background: #fafafa;
+        border-bottom: 1px solid #e7e8e8;
+      }
+
+      .panel-body {
+        padding: 8px 12px 10px;
+      }
+
+      .earnings .panel-body {
+        padding-bottom: 9px;
+      }
+
+      .line-item {
+        display: table;
+        width: 100%;
+        height: 25px;
+        color: #888;
+        font-size: 11px;
+        line-height: 13px;
+        table-layout: fixed;
+      }
+
+      .line-item span,
+      .line-item strong {
+        display: table-cell;
+        vertical-align: middle;
+      }
+
+      .line-item strong {
+        color: #474747;
+        font-weight: 700;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .no-logo-only {
+        display: none;
+      }
+
+      .payslip.no-logo .logo-only {
+        display: none;
+      }
+
+      .payslip.no-logo .line-item.no-logo-only {
+        display: table;
+      }
+
+      .total-row strong,
+      .year-summary td {
+        color: #474747;
+        font-weight: 700;
+      }
+
+      .bonus .panel-body {
+        padding-top: 6px;
+        padding-bottom: 8px;
+      }
+
+      .deductions .panel-body {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .deductions .panel-body.compact {
+        padding-top: 6px;
+        padding-bottom: 13px;
+      }
+
+      .deduction-section {
+        height: 22px;
+        padding: 0 12px;
+        color: #474747;
+        border-bottom: 1px dashed #e7e8e8;
+      }
+
+      .deduction-section p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 22px;
+      }
+
+      .totals {
+        overflow: hidden;
+        width: 531px;
+        margin: 13px 31px 0;
+        background: #fff;
+      }
+
+      .total-row {
+        display: table;
+        width: 507px;
+        height: 30px;
+        margin: 0 12px;
+        color: #888;
+        font-size: 11px;
+        line-height: 13px;
+        table-layout: fixed;
+        border-bottom: 1px solid #ededed;
+      }
+
+      .total-row span,
+      .total-row strong {
+        display: table-cell;
+        vertical-align: middle;
+      }
+
+      .payslip.no-logo .total-row.no-logo-only {
+        display: table;
+      }
+
+      .total-row strong {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .total-row.take-home {
+        width: 507px;
+        height: 35px;
+        margin: 0;
+        padding: 0 12px;
+        color: #fff;
+        background: #11453b;
+        border-bottom: 0;
+      }
+
+      .total-row.take-home strong {
+        color: #fff;
+      }
+
+      .year-summary {
+        overflow: hidden;
+        width: 531px;
+        margin: 13px 31px 0;
+        background: #fff;
+      }
+
+      .year-summary h2 {
+        padding: 12px 12px 11px;
+        color: #11453b;
+        background: #e8f0ef;
+      }
+
+      .year-summary table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        table-layout: fixed;
+      }
+
+      .year-summary thead {
+        color: #11453b;
+        border-bottom: 2px dashed #e7e8e8;
+      }
+
+      .year-summary th,
+      .year-summary td {
+        height: 32px;
+        padding: 0 12px;
+        vertical-align: middle;
+        font-weight: 400;
+      }
+
+      .year-summary thead th {
+        height: 30px;
+        color: #11453b;
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .year-summary tbody th {
+        width: 58%;
+        color: #474747;
+        text-align: left;
+      }
+
+      .year-summary tbody td {
+        text-align: right;
+      }
+
+      .year-summary tbody th,
+      .year-summary tbody td {
+        border-top: 1px solid #ededed;
+      }
+
+      .note {
+        margin: 14px 31px 0;
+        color: #888;
+        font-size: 11px;
+        line-height: 15px;
+      }
+
+      .note strong {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Use "no-logo" instead of "has-logo" when no logo URL is available. -->
+    <main class="payslip has-logo" aria-label="Catalyst Concepts payslip">
+      <header class="masthead">
+        <a class="brand" href="{{ company_url }}" aria-label="Catalyst Concepts">
+          <img
+            class="brand-logo"
+            src="{{ logo_url }}"
+            alt="Catalyst Concepts logo"
+            onerror="var p=this;while(p&&(' '+p.className+' ').indexOf(' payslip ')<0){p=p.parentNode;}if(p){p.className='payslip no-logo';}"
+          />
+          <div class="brand-copy">
+            <strong>Catalyst</strong>
+            <span>CONCEPTS</span>
+          </div>
+        </a>
+
+        <div class="document-title">
+          <h1>Payslip</h1>
+          <p>Processed May 2026</p>
+        </div>
+      </header>
+
+      <section class="employee-grid" aria-label="Employee details">
+        <div>
+          <p class="label">Employee</p>
+          <p class="value">Adeshina Adewumi</p>
+        </div>
+        <div>
+          <p class="label">RSA PIN</p>
+          <p class="value">PEN100670672413</p>
+        </div>
+        <div class="tax-field">
+          <p class="label">Tax ID</p>
+          <p class="value">N123</p>
+        </div>
+      </section>
+
+      <section class="pay-breakdown" aria-label="Pay breakdown">
+        <article class="panel earnings">
+          <h2>Earnings</h2>
+          <div class="panel-body">
+            <div class="line-item">
+              <span>Basic</span>
+              <strong>&#8358;500,000.00</strong>
+            </div>
+            <div class="line-item">
+              <span>Housing</span>
+              <strong>&#8358;150,000.00</strong>
+            </div>
+            <div class="line-item">
+              <span>Transport</span>
+              <strong>&#8358;100,000.00</strong>
+            </div>
+            <div class="line-item">
+              <span>Reimbursable</span>
+              <strong>&#8358;1,750,000.00</strong>
+            </div>
+          
+       
+          </div>
+        </article>
+
+        <div class="side-panels">
+          <article class="panel bonus">
+            <h2>Bonus</h2>
+            <div class="panel-body">
+              <div class="line-item">
+                <span>Christmas bonus</span>
+                <strong>&#8358;224,625.00</strong>
+              </div>
+              <div class="line-item">
+                <span>Easter bonus</span>
+                <strong>&#8358;95,000.00</strong>
+              </div>
+              <div class="line-item">
+                <span>Q3 bonus</span>
+                <strong>&#8358;20,000.00</strong>
+              </div>
+              <div class="line-item no-logo-only">
+                <span>New year bonus</span>
+                <strong>&#8358;15,000.00</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel deductions">
+            <h2>Deductions</h2>
+            <div class="deduction-section logo-only">
+              <p>Statutory</p>
+            </div>
+            <div class="panel-body">
+              <div class="line-item">
+                <span>PAYE tax</span>
+                <strong>&#8358;224,625.00</strong>
+              </div>
+              <div class="line-item">
+                <span>Employee pension</span>
+                <strong>&#8358;95,000.00</strong>
+              </div>
+              <div class="line-item">
+                <span>HMO</span>
+                <strong>&#8358;20,000.00</strong>
+              </div>
+              <div class="line-item">
+                <span>NHF</span>
+                <strong>&#8358;15,000.00</strong>
+              </div>
+            </div>
+            <div class="deduction-section logo-only">
+              <p>Other</p>
+            </div>
+            <div class="panel-body compact logo-only">
+              <div class="line-item">
+                <span>Lateness</span>
+                <strong>&#8358;15,000.00</strong>
+              </div>
+              <div class="line-item">
+                <span>Loans</span>
+                <strong>&#8358;15,000.00</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="totals" aria-label="Pay totals">
+        <div class="total-row">
+          <span>Gross pay</span>
+          <strong>&#8358;2,500,000.00</strong>
+        </div>
+        <div class="total-row logo-only">
+          <span>Statutory deductions</span>
+          <strong>-&#8358;319,625.00</strong>
+        </div>
+        <div class="total-row logo-only">
+          <span>Net pay</span>
+          <strong>&#8358;2,180,375.00</strong>
+        </div>
+        <div class="total-row">
+          <span>Total bonus</span>
+          <strong>&#8358;2,180,375.00</strong>
+        </div>
+        <div class="total-row logo-only">
+          <span>Other deductions</span>
+          <strong>-&#8358;675,000.00</strong>
+        </div>
+        <div class="total-row no-logo-only">
+          <span>Total deductions</span>
+          <strong>-&#8358;67,500.00</strong>
+        </div>
+        <div class="total-row take-home">
+          <span>Take home pay (Net pay)</span>
+          <strong>&#8358;2,112,875.00</strong>
+        </div>
+      </section>
+
+      <section class="year-summary" aria-label="Year to date summary">
+        <h2>Year to date summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">This period</th>
+              <th scope="col">YTD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Gross pay</th>
+              <td>&#8358;2,500,000.00</td>
+              <td>&#8358;5,000,000.00</td>
+            </tr>
+            <tr>
+              <th scope="row">PAYE tax</th>
+              <td>&#8358;224,625.00</td>
+              <td>&#8358;331,325.00</td>
+            </tr>
+            <tr>
+              <th scope="row">Employee pension</th>
+              <td>&#8358;95,000.00</td>
+              <td>&#8358;155,000.00</td>
+            </tr>
+            <tr>
+              <th scope="row">Employer pension</th>
+              <td>&#8358;187,500.00</td>
+              <td>&#8358;262,500.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="note">
+        This is an electronic payslip generated by <strong>myazipay.com</strong>
+        on behalf of your employer. You may contact your employer if you have
+        any questions.
+      </p>
+    </main>
+  </body>
+</html>
